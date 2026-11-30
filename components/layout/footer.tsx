@@ -66,7 +66,7 @@ export function Footer() {
 
         <div className="mt-16 flex flex-col justify-between gap-4 border-t border-border pt-8 md:flex-row md:items-center">
           <p className="meta">
-            &copy; {new Date().getFullYear()} NVSBL.SYSTEMS · A trademark of monospace.studio
+            NVSBL.SYSTEMS
           </p>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="meta hover:text-foreground">
