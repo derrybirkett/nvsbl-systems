@@ -1,190 +1,198 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { STATES } from "@/lib/products";
 
 export const metadata: Metadata = {
-  title: "Approach — How NVSBL builds agentic systems",
+  title: "Approach",
   description:
-    "The Double Diamond, applied to agents. The methodology behind every NVSBL engagement and every NVSBL product.",
+    "How we choose a standard, compile it into a spec, test the agent against it and keep it current. A person signs; we never certify.",
 };
 
-const doubleDiamond = [
-  {
-    phase: "Discover",
-    description:
-      "We start by learning the work, not by writing prompts. We sit with the people who do the job. We read the existing tickets. We measure where the time actually goes. We ask what would have to be true for an agent to be more useful than the current process. Most of what we discover is that the workflow has problems no agent can fix; we surface those before we propose anything that depends on them.",
-  },
-  {
-    phase: "Define",
-    description:
-      "We frame the problem in one sentence and a success metric. If we can't, we haven't discovered enough. The success metric is non-negotiable: agents are easy to ship and hard to evaluate, and a project without a success metric is a project that will get killed by the first stakeholder who suspects it isn't working.",
-  },
-  {
-    phase: "Design",
-    description:
-      "We model the agent topology before we write code. We design the tool catalog — the set of capabilities the agent can invoke — as a deliberate artifact, not as whatever the model felt like calling that day. We design the prompts as versioned, reviewable documents. We design the evals first, so the build phase has a target. By the time we open an editor, the system is mostly designed on paper.",
-  },
-  {
-    phase: "Deliver",
-    description:
-      "We build into your existing stack. We use the queue you already operate, the database you already back up, the observability you already pay for. We instrument the agent's decisions so an operator can replay them. We deploy behind your existing CI/CD, with feature flags and rollbacks. We stay long enough to be sure the system survives a week without us.",
-  },
+const factors = [
+  { factor: "Formality", question: "Is there a precise spec, template or decision tree, or only principles?" },
+  { factor: "Testability", question: "Can a run be judged right or wrong against the standard's own examples?" },
+  { factor: "Licence", question: "Is the text free to use, or sold by its publisher?" },
+  { factor: "Frequency × pain", question: "How often is it run, and how many hours does each run take?" },
+  { factor: "Liability", question: "What happens when an agent following it is wrong?" },
+  { factor: "Volatility", question: "How often does the standard change?" },
 ];
 
-const whatWeDont = [
-  "We don't ship pilots that don't have a production path.",
-  "We don't build chatbots whose only job is to look impressive in a board deck.",
-  "We don't take engagements where the client doesn't end up owning the IP.",
-  "We don't resell tooling — partners are partners, not a SKU.",
-  "We don't write prompts in isolation; if a prompt isn't part of an evaluable system, it's not finished work.",
+const rules = [
+  {
+    title: "Cite, don't copy.",
+    body: "Every step, input, decision and rule in a spec points to the clause it comes from. We paraphrase the minimum.",
+  },
+  {
+    title: "Flag ambiguity.",
+    body: "Where a standard is unclear, the spec says so and names the clause. It doesn't guess, and neither does the agent.",
+  },
+  {
+    title: "A person signs.",
+    body: "Every spec ends with a sign-off by an accountable person. Agents prepare, check and evidence. They never certify.",
+  },
+  {
+    title: "Versions are first-class.",
+    body: "A new version of a standard means a new version of the spec and a changelog entry, never a silent edit.",
+  },
 ];
 
 export default function ApproachPage() {
   return (
-    <div className="pt-[var(--space-8)]">
-      {/* Hero */}
-      <section className="py-[var(--space-9)]">
-        <div className="container-site">
+    <>
+      <section className="container-site pt-[var(--space-9)] pb-[var(--space-8)]">
+        <p className="meta">Approach</p>
+        <h1 className="mt-6 max-w-[20ch] text-[length:var(--type-h1)] leading-[1.15]">
+          The standard is the <em className="italic text-brand">spec.</em>
+        </h1>
+        <p className="mt-8 max-w-[var(--grid-prose-max)] text-[length:var(--type-lead)] text-ink-soft">
+          We don&apos;t design processes. A standards body, a regulator or an industry association already
+          did, and wrote it down. Our job is to follow it exactly, show where each step comes from, and
+          prove the agent does what the standard says.
+        </p>
+      </section>
+
+      <section className="border-t border-border py-[var(--space-9)]">
+        <div className="container-site grid gap-10 md:grid-cols-[1fr_2fr]">
           <div>
-            <h1 className="text-[length:var(--type-h1)] leading-[1.15]">
-              We build the layer underneath the agents.
-            </h1>
+            <p className="meta">01 · Choose</p>
+            <h2 className="mt-4 text-[length:var(--type-h2)] leading-[1.15]">Not every standard can become an agent.</h2>
+            <p className="mt-4 text-ink-soft">
+              We score each candidate from 1 to 5 on six factors. Formality, testability and licence decide
+              whether it can be done at all.
+            </p>
           </div>
+          <table className="w-full self-start text-left">
+            <tbody>
+              {factors.map((f) => (
+                <tr key={f.factor} className="border-t border-border last:border-b">
+                  <th scope="row" className="meta w-40 py-4 pr-6 align-top font-normal text-foreground">
+                    {f.factor}
+                  </th>
+                  <td className="py-4 text-ink-soft">{f.question}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
 
-      {/* Main content */}
-      <section className="pb-[var(--space-9)]">
-        <div className="container-site">
-          <div className="max-w-[var(--grid-prose-max)] flex flex-col gap-6">
-            <p className="text-ink-soft leading-relaxed">
-              The agentic era has a discipline problem. Most of what&apos;s being shipped 
-              today is a notebook with prompts in it, draped in marketing copy. It demos 
-              beautifully. It collapses under contact with a real organization.
-            </p>
-            
-            <p className="text-ink-soft leading-relaxed">
-              We&apos;ve been doing solution design for twenty-five years. The work 
-              hasn&apos;t actually changed. The hard parts of agentic systems are the same 
-              hard parts that always existed in distributed systems: authentication that 
-              flows correctly across services, retrieval that returns the right thing, 
-              state that respects access boundaries, telemetry that surfaces failure modes 
-              before users do, and controls your operations team can hold in their head.
-            </p>
-            
-            <p className="mt-8 text-foreground text-xl">
-              The model is the easy part. The model is somebody else&apos;s product.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* What we mean by middleware */}
-      <section className="py-[var(--space-9)] border-y border-border bg-paper-pure">
-        <div className="container-site">
+      <section className="border-t border-border py-[var(--space-9)]">
+        <div className="container-site grid gap-10 md:grid-cols-[1fr_2fr]">
           <div>
-            <h2 className="text-[length:var(--type-h2)] leading-[1.15]">
-              What we mean by middleware
-            </h2>
-            <p className="mt-6 text-ink-soft leading-relaxed">
-              Most agentic agencies don&apos;t build this layer. They build a chat UI on 
-              top of an LLM and call it transformation. We build the layer that makes 
-              the chat UI worth using — or that makes the chat UI unnecessary, because 
-              the agent has been integrated into the actual workflow.
-            </p>
-            <p className="mt-4 text-foreground">
-              The best AI is invisible because the best AI doesn&apos;t have to announce 
-              itself. It just makes the work shorter.
+            <p className="meta">02 · Compile</p>
+            <h2 className="mt-4 text-[length:var(--type-h2)] leading-[1.15]">Every step cites its clause.</h2>
+            <p className="mt-4 text-ink-soft">
+              We compile the standard into a machine-readable spec: its steps, roles, inputs, outputs,
+              decision points and rules. Four rules apply to every spec.
             </p>
           </div>
-        </div>
-      </section>
-
-      {/* Double Diamond */}
-      <section className="py-[var(--space-9)]">
-        <div className="container-site">
-          <div>
-            <h2 className="text-[length:var(--type-h2)] leading-[1.15]">
-              The Double Diamond, applied to agents
-            </h2>
-            <p className="mt-6 text-ink-soft leading-relaxed">
-              Every engagement walks four phases. We didn&apos;t invent the Double Diamond — 
-              the British Design Council did, in 2005 — but it maps cleanly onto the 
-              agentic stack and we apply it without ceremony.
-            </p>
-          </div>
-
-          <div className="mt-12 flex flex-col gap-8">
-            {doubleDiamond.map((item, idx) => (
-              <div key={item.phase}>
-                <div className="flex gap-6">
-                  <div className="meta w-8 shrink-0 pt-1">
-                    {idx + 1}
-                  </div>
-                  <div>
-                    <h3 className="text-[length:var(--type-h3)] text-foreground">
-                      {item.phase}
-                    </h3>
-                    <p className="mt-2 text-ink-soft leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              </div>
+          <ul className="grid gap-x-8 sm:grid-cols-2">
+            {rules.map((r) => (
+              <li key={r.title} className="border-t border-border py-6">
+                <h3 className="text-[length:var(--type-h3)]">{r.title}</h3>
+                <p className="mt-3 text-ink-soft">{r.body}</p>
+              </li>
             ))}
-          </div>
+          </ul>
+        </div>
+      </section>
 
-          <div className="mt-8">
-            <p className="text-ink-soft leading-relaxed">
-              The diamond is two diamonds because it diverges and converges twice — 
-              once on the problem, once on the solution. Skipping the divergent halves 
-              is how teams end up with agents that solve the wrong thing very efficiently.
+      <section className="border-t border-border py-[var(--space-9)]">
+        <div className="container-site grid gap-10 md:grid-cols-[1fr_2fr]">
+          <div>
+            <p className="meta">03 · Test</p>
+            <h2 className="mt-4 text-[length:var(--type-h2)] leading-[1.15]">Conformance is measured, not claimed.</h2>
+          </div>
+          <div className="max-w-[var(--grid-prose-max)] space-y-4 text-ink-soft">
+            <p>
+              Every agent ships with conformance cases drawn from the standard&apos;s own worked examples,
+              plus the edge cases where inputs are missing or contradict each other. Each set has a pass
+              bar. If an agent can&apos;t be tested against the standard, we don&apos;t ship it.
+            </p>
+            <p>
+              For open standards we publish the specs and conformance cases, so anyone can check our work.{" "}
+              <a
+                href="https://github.com/derrybirkett/nvsbl-systems"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="prose-link"
+              >
+                They&apos;ll live on GitHub ↗
+              </a>
             </p>
           </div>
         </div>
       </section>
 
-      {/* What we don't do */}
-      <section className="py-[var(--space-9)] border-y border-border bg-paper-pure">
-        <div className="container-site">
+      <section className="border-t border-border py-[var(--space-9)]">
+        <div className="container-site grid gap-10 md:grid-cols-[1fr_2fr]">
           <div>
-            <h2 className="text-[length:var(--type-h2)] leading-[1.15]">What we don&apos;t do</h2>
+            <p className="meta">04 · Run</p>
+            <h2 className="mt-4 text-[length:var(--type-h2)] leading-[1.15]">Invisible by default.</h2>
           </div>
+          <div className="max-w-[var(--grid-prose-max)] space-y-4 text-ink-soft">
+            <p>
+              No dashboards. Agents run where the work already happens: GitHub, email, an API, an MCP
+              server, a shared drive. Each run leaves an evidence trail that shows which clause drove which
+              decision.
+            </p>
+            <p>
+              An accountable person on your side approves the result. Certification belongs to accredited
+              bodies, and we never claim it.
+            </p>
+          </div>
+        </div>
+      </section>
 
-          <div className="mt-8 flex flex-col gap-4">
-            {whatWeDont.map((item) => (
-              <div key={item}>
-                <p className="text-ink-soft leading-relaxed">
-                  {item}
-                </p>
-              </div>
+      <section className="border-t border-border py-[var(--space-9)]">
+        <div className="container-site grid gap-10 md:grid-cols-[1fr_2fr]">
+          <div>
+            <p className="meta">05 · Keep current</p>
+            <h2 className="mt-4 text-[length:var(--type-h2)] leading-[1.15]">Standards change. So do the agents.</h2>
+          </div>
+          <div className="max-w-[var(--grid-prose-max)] space-y-4 text-ink-soft">
+            <p>
+              We watch each standard for new versions. A new version gets a new spec, new conformance cases
+              and a changelog that says what changed for you.
+            </p>
+            <p>
+              We respect licences. Open standards come first. Where a standard is sold by its publisher, as
+              ISO and IEC standards are, we never redistribute it: you supply your own licensed copy.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="states" className="scroll-mt-[var(--nav-height)] border-t border-border bg-paper-pure py-[var(--space-9)]">
+        <div className="container-site">
+          <p className="meta">States</p>
+          <h2 className="mt-4 text-[length:var(--type-h2)] leading-[1.15]">From spotted to live.</h2>
+          <ol className="mt-10 grid gap-6 md:grid-cols-5">
+            {STATES.map((s, i) => (
+              <li key={s.id} className="border-t border-border pt-4">
+                <p className="meta">{String(i + 1).padStart(2, "0")}</p>
+                <h3 className="mt-2 text-[length:var(--type-h3)]">{s.label}</h3>
+                <p className="mt-2 text-[13px] text-ink-soft">{s.meaning}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      {/* What you can expect */}
-      <section className="py-[var(--space-9)]">
-        <div className="container-site">
-          <div>
-            <h2 className="text-[length:var(--type-h2)] leading-[1.15]">What you can expect</h2>
-            <p className="mt-6 text-ink-soft leading-relaxed">
-              A team that has been doing this longer than the term &quot;agentic&quot; has existed. 
-              A methodology that produces predictable, defensible work product. A bias 
-              toward shipping into the systems you already trust, rather than introducing 
-              new ones. And a willingness to tell you when an agent isn&apos;t the right answer.
-            </p>
-          </div>
-
-          <div className="mt-12">
+      <section className="border-t border-border py-[var(--space-9)]">
+        <div className="container-site flex flex-wrap items-center justify-between gap-6">
+          <h2 className="text-[length:var(--type-h2)] leading-[1.15]">See what we&apos;re building.</h2>
+          <div className="flex flex-wrap gap-4">
             <Button asChild size="lg">
-              <Link href="/contact">
-                Book a discovery call →
-              </Link>
+              <Link href="/products">Products →</Link>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <Link href="/contact">Talk to us</Link>
             </Button>
           </div>
         </div>
       </section>
-    </div>
+    </>
   );
 }

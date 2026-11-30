@@ -5,10 +5,8 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
+  { label: "Products", href: "/products" },
   { label: "Approach", href: "/approach" },
-  { label: "Services", href: "/services" },
-  { label: "Work", href: "/work" },
-  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 

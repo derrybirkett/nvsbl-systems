@@ -1,23 +1,18 @@
 import Link from "next/link";
 import { Wordmark } from "@/components/layout/header";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { products } from "@/lib/products";
 
 const columns = [
   {
-    title: "Services",
-    links: [
-      { label: "Strategy", href: "/services/strategy" },
-      { label: "Design", href: "/services/design" },
-      { label: "Build", href: "/services/build" },
-      { label: "Products", href: "/services/products" },
-    ],
+    title: "Products",
+    links: products.map((p) => ({ label: p.name, href: `/products/${p.slug}` })),
   },
   {
     title: "Company",
     links: [
       { label: "Approach", href: "/approach" },
-      { label: "About", href: "/about" },
-      { label: "Work", href: "/work" },
+      { label: "Custom agents", href: "/contact?interest=custom" },
       { label: "Contact", href: "/contact" },
     ],
   },
@@ -42,8 +37,7 @@ export function Footer() {
           <div>
             <Wordmark />
             <p className="mt-4 max-w-[28ch] text-[13px] text-muted-foreground">
-              The layer underneath the agents. Twenty-five years of solution design, now applied to the
-              agentic stack.
+              Official ways of working, compiled into specs and run by agents that show their evidence.
             </p>
             <p className="mt-4 text-[13px] text-brand">Good design is NVSBL.</p>
           </div>
