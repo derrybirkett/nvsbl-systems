@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { submitContactForm } from "./actions";
+import { INTERESTS } from "@/lib/products";
 
 interface FormData {
   name: string;
@@ -10,6 +11,7 @@ interface FormData {
   company: string;
   message: string;
   source: string;
+  interest: string;
 }
 
 interface FormErrors {
@@ -25,11 +27,21 @@ export default function ContactPage() {
     company: "",
     message: "",
     source: "",
+    interest: "",
   });
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+
+  // Preselect "What it's about" from ?interest=<product slug>, as linked from product pages.
+  useEffect(() => {
+    const interest = new URLSearchParams(window.location.search).get("interest");
+    if (interest && INTERESTS.some((i) => i.id === interest)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- read the URL once after hydration
+      setFormData((prev) => ({ ...prev, interest }));
+    }
+  }, []);
 
   // Load Cal.com embed script
   useEffect(() => {
@@ -64,7 +76,7 @@ export default function ContactPage() {
     }
 
     if (!formData.message.trim()) {
-      newErrors.message = "Please tell us about your project";
+      newErrors.message = "Tell us a little about the process";
     }
 
     setErrors(newErrors);
@@ -104,12 +116,12 @@ export default function ContactPage() {
         <div className="container-site">
           <div>
             <h1 className="text-[length:var(--type-h1)] leading-[1.15]">
-              Tell us about your problem.
+              Tell us about the process.
             </h1>
-            <p className="mt-6 text-xl text-ink-soft leading-relaxed max-w-2xl">
-              The fastest way to start is a thirty-minute discovery call. We&apos;ll 
-              listen. If we&apos;re a fit, we&apos;ll tell you what an engagement would 
-              look like. If we&apos;re not, we&apos;ll point you at someone who is.
+            <p className="mt-6 max-w-[var(--grid-prose-max)] text-[length:var(--type-lead)] text-ink-soft">
+              Request early access to a product, or ask about a custom agent for your own process.
+              Tell us how the work is done today: who does it, how often, and what it takes. We reply
+              within one business day.
             </p>
           </div>
         </div>
@@ -120,7 +132,7 @@ export default function ContactPage() {
         <div className="container-site">
           <div>
             <div className="rounded-sm border border-border bg-card p-8 text-center">
-              <h2 className="text-[length:var(--type-h3)] mb-2">Book a Discovery Call</h2>
+              <h2 className="text-[length:var(--type-h3)] mb-2">Prefer to talk?</h2>
               <p className="text-ink-soft mb-6">
                 Thirty minutes. We&apos;ll listen, ask questions, and tell you honestly whether we can help.
               </p>
@@ -167,6 +179,7 @@ export default function ContactPage() {
                       company: "",
                       message: "",
                       source: "",
+                      interest: "",
                     });
                   }}
                 >
@@ -221,6 +234,27 @@ export default function ContactPage() {
                   </div>
                 </div>
 
+                {/* What it's about */}
+                <div>
+                  <label htmlFor="interest" className="meta mb-2 block">
+                    What it&apos;s about <span>(optional)</span>
+                  </label>
+                  <select
+                    id="interest"
+                    name="interest"
+                    value={formData.interest}
+                    onChange={handleChange}
+                    className="w-full rounded-sm border border-border bg-background px-4 py-3 transition-colors duration-[var(--motion-fast)] focus:border-foreground focus:outline-none focus:ring-1 focus:ring-foreground"
+                  >
+                    <option value="">Choose one</option>
+                    {INTERESTS.map((i) => (
+                      <option key={i.id} value={i.id}>
+                        {i.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
                 {/* Company */}
                 <div>
                   <label htmlFor="company" className="meta mb-2 block">
@@ -239,10 +273,10 @@ export default function ContactPage() {
                 {/* Message */}
                 <div>
                   <label htmlFor="message" className="meta mb-2 block">
-                    What you&apos;re trying to do *
+                    How you do it today *
                   </label>
                   <p className="mb-2 text-sm text-ink-soft">
-                    One paragraph is fine. Be specific about the workflow, not the model.
+                    Who does the work, how often, and what it takes. One paragraph is fine.
                   </p>
                   <textarea
                     id="message"

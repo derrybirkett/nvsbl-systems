@@ -19,6 +19,8 @@ that gap in five phases. Each phase ends with something that can ship on its own
 | First standard | **SSVC**, then CVE triage as a composition of SSVC, CVSS 4.0, CISA KEV and EPSS. All four are open. SSVC is a decision tree, which makes it the most formal and testable candidate on the list. |
 | Beachhead buyer | Security and platform teams that triage vulnerabilities. The other candidates stay in the registry as *spotted* or *assessed* until this one is *live*. |
 | What stays private | Agents, pricing, customers and the business model stay in `nvsbl-systems-agents`. This repo holds specs, evals, schemas and the site. |
+| Products | **Each product is built and sold separately, in its own repo** (the CVE triage product, for example). This repo is the marketing site that sells them, plus the open specs and conformance cases. A product page links to the product once it exists. Added 2026-11-27. |
+| Buying path | Until a product is *live*, its page asks for early access through the contact form, with the product preselected. Pricing and checkout belong to each product, not to this site. |
 
 ---
 
@@ -99,30 +101,30 @@ on its own.
 
 ---
 
-## Phase 2: cut the information architecture
+## Phase 2: marketing pages for products
 
 | Route | Becomes |
 |---|---|
-| `/` | The mission in about 150 words, the five states, and the registry index (or its top rows). |
-| `/registry` | The full index: one row per standard with issuing body, version, licence and state. Filter pills by state and domain. |
-| `/registry/[id]` | One standard: metadata, scores, the spec rendered step by step with clause citations, evals summary, changelog. |
-| `/approach` | Rewritten as the method: how we choose, codify, test and version a standard. Absorbs the useful parts of `/about`. |
-| `/contact` | Kept. Two routes in: "build an agent for a standard" and "build one from your own SOP". |
+| `/` | The problem in one paragraph, how it works (compile, test, run), the product list, custom agents. |
+| `/products` | The catalogue: one row per product with its standards and state, plus what each state means. |
+| `/products/[slug]` | One product: the standards it follows (issuer, licence), what the agent does, where it runs, who signs, and a call to action. "Request early access" until *live*. |
+| `/approach` | The method: choose (six factors), compile (four rules), test, run, keep current, and the five states. |
+| `/contact` | Kept, with a "What it's about" field. `?interest=<product>` preselects it, so early-access requests arrive labelled. |
 | `/privacy`, `/terms` | Kept, reviewed for the new offer. |
-| `/services`, `/services/*` | 301 to `/approach`. |
-| `/work`, `/work/*` | 301 to `/registry`. The old case studies belong on monospace.studio if anywhere. |
-| `/about` | 301 to `/approach`. |
+| `/services`, `/services/*`, `/about` | 301 to `/approach`. |
+| `/work`, `/work/*` | 301 to `/products`. The old case studies belong on monospace.studio if anywhere. |
 
-Also update the metadata in `app/layout.tsx`. "Agentic middleware for organizations that ship" goes;
-the title and description come from the mission's first line.
+Products are entries in `lib/products.ts`. The site metadata now comes from the mission.
 
-**Ships:** the new IA with the registry pages rendering a placeholder index until Phase 3 lands.
+**Ships:** the new marketing site, with five products at honest states (CVE triage *assessed*, the rest
+*spotted*).
 
 ---
 
-## Phase 3: the first standard, end to end
+## Phase 3: the first open spec, end to end
 
-The design is untested until one standard goes all the way through it.
+The open spec and its conformance cases live here. The agent that runs them is the CVE triage
+product, in its own repo. The design is untested until one standard goes all the way through it.
 
 1. **Schemas.** `standards/_schema/standard.schema.json` and `spec.schema.json` (JSON Schema, validated
    in CI). Each spec element (step, role, input, output, decision, rule) has a required `cites` field.
@@ -141,16 +143,17 @@ The design is untested until one standard goes all the way through it.
 
 ---
 
-## Phase 4: the registry front end reads the repo
+## Phase 4: product pages link to their specs
 
 1. Load `standards/*/standard.yml` and `spec.yml` at build time (add a YAML parser), validate them
-   against the schemas, and generate static pages with `generateStaticParams()`.
+   against the schemas, and render each spec as a section of (or a page under) its product page, so a
+   buyer can read exactly what the agent follows.
 2. Render clause citations as PT Mono meta lines and ambiguities as accent-marked notes. State is a pill
    whose style comes from the shared tag component.
 3. Add an "edit on GitHub" link on every standard page. Contributions come in as pull requests.
-4. Update `CLAUDE.md`: content now comes from `standards/`, not from data objects in page files.
+4. Update `CLAUDE.md`: spec content comes from `standards/`; product marketing stays in `lib/products.ts`.
 
-**Ships:** a registry that grows by adding folders, with no site changes needed.
+**Ships:** product pages that show the open spec behind each product.
 
 ---
 

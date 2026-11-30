@@ -26,33 +26,35 @@ const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t===
 
 export const metadata: Metadata = {
   title: {
-    default: "NVSBL — Agentic middleware for organizations that ship",
+    default: "NVSBL.SYSTEMS — Official standards, run by agents",
     template: "%s | NVSBL.SYSTEMS",
   },
   description:
-    "Strategy, design, and build for the post-chatbot era. Twenty-five years of enterprise software, now applied to agents.",
+    "Agents that carry out official standards exactly as written, cite the clause behind every step and show their evidence. CVE triage, WCAG audits, subject access requests and more.",
   keywords: [
-    "agentic systems",
-    "middleware",
-    "AI integration",
-    "enterprise AI",
-    "agent orchestration",
-    "MCP",
+    "AI agents",
+    "standards compliance",
+    "CVE triage",
+    "SSVC",
+    "WCAG audit",
+    "GDPR subject access request",
+    "ILPA reporting",
+    "ISO 27001 evidence",
   ],
   authors: [{ name: "NVSBL.SYSTEMS" }],
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: "NVSBL.SYSTEMS",
-    title: "NVSBL — Agentic middleware for organizations that ship",
+    title: "NVSBL.SYSTEMS — Official standards, run by agents",
     description:
-      "Strategy, design, and build for the post-chatbot era. Twenty-five years of enterprise software, now applied to agents.",
+      "Agents that carry out official standards exactly as written, cite the clause behind every step and show their evidence. CVE triage, WCAG audits, subject access requests and more.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "NVSBL — Agentic middleware for organizations that ship",
+    title: "NVSBL.SYSTEMS — Official standards, run by agents",
     description:
-      "Strategy, design, and build for the post-chatbot era. Twenty-five years of enterprise software, now applied to agents.",
+      "Agents that carry out official standards exactly as written, cite the clause behind every step and show their evidence. CVE triage, WCAG audits, subject access requests and more.",
   },
   robots: {
     index: true,
