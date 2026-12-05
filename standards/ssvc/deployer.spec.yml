@@ -1,0 +1,218 @@
+# SSVC deployer patch application priority, compiled.
+# Decision tables are read from the SSVC source data in ./source (MIT (SEI) licence), never copied here.
+id: ssvc-deployer
+title: SSVC deployer patch application priority
+standard: ssvc
+version: 0.1.0
+summary: >-
+  A deployer decides how urgently to apply a patch or mitigation for one vulnerability in one deployed
+  system. Five facts about the vulnerability and the system go in; one of four priorities comes out, and
+  an accountable person signs it off.
+source:
+  name: Stakeholder-Specific Vulnerability Categorization (SSVC)
+  version: "2026.10.0"
+  url: https://github.com/CERTCC/SSVC
+  ref: bf3213bc0bd2bf3cf1329c9b48f72d7163a682b1
+
+roles:
+  - id: deployer
+    name: Deployer
+    description: The team that runs the affected system and decides when to patch it.
+    cites:
+      - { source: ssvc, ref: "ssvc:DT_DP:1.0.0", note: "The table is the deployer's patch application priority." }
+  - id: approver
+    name: Accountable approver
+    description: The person who accepts the priority on the deployer's behalf.
+    cites:
+      - { source: nvsbl, ref: "docs/2026-11-27-open-registry.md#rules-for-specs", note: "Rule 3: a human signs." }
+
+inputs:
+  - id: exploitation
+    name: Exploitation
+    values:
+      - { key: N, name: None }
+      - { key: P, name: Public PoC }
+      - { key: A, name: Active }
+    evidence: >-
+      For Active, credible public reporting of use in the wild. For Public PoC, a public exploit or a
+      well-known method. For None, a record of where we looked and found neither.
+    cites:
+      - { source: ssvc, ref: "ssvc:E:1.1.0", note: "source/decision_points/exploitation_1_1_0.json" }
+  - id: system-exposure
+    name: System Exposure
+    values:
+      - { key: S, name: Small }
+      - { key: C, name: Controlled }
+      - { key: O, name: Open }
+    evidence: >-
+      Where the affected component runs and who can reach it. Controlled needs a named mitigation that
+      reliably interrupts the attack, not just a firewall in the vicinity.
+    cites:
+      - { source: ssvc, ref: "ssvc:EXP:1.0.1", note: "source/decision_points/system_exposure_1_0_1.json" }
+  - id: automatable
+    name: Automatable
+    values:
+      - { key: N, name: "No" }
+      - { key: Y, name: "Yes" }
+    evidence: >-
+      Whether an attacker could automate reconnaissance, weaponisation, delivery and exploitation, with a
+      reason for each of the four.
+    cites:
+      - { source: ssvc, ref: "ssvc:A:2.0.0", note: "source/decision_points/automatable_2_0_0.json" }
+  - id: safety-impact
+    name: Safety Impact
+    values:
+      - { key: N, name: Negligible }
+      - { key: M, name: Marginal }
+      - { key: R, name: Critical }
+      - { key: C, name: Catastrophic }
+    evidence: The worst credible harm to people, the environment or the system's safe state if exploited.
+    cites:
+      - { source: ssvc, ref: "ssvc:SI:2.0.1", note: "source/decision_points/safety_impact_2_0_1.json" }
+  - id: mission-impact
+    name: Mission Impact
+    values:
+      - { key: D, name: Degraded }
+      - { key: MSC, name: MEF Support Crippled }
+      - { key: MEF, name: MEF Failure }
+      - { key: MF, name: Mission Failure }
+    evidence: Which of the organisation's essential functions depend on the affected system, and how badly.
+    cites:
+      - { source: ssvc, ref: "ssvc:MI:2.0.0", note: "source/decision_points/mission_impact_2_0_0.json" }
+
+outputs:
+  - id: human-impact
+    name: Human Impact
+    values:
+      - { key: L, name: Low }
+      - { key: M, name: Medium }
+      - { key: H, name: High }
+      - { key: VH, name: Very High }
+    cites:
+      - { source: ssvc, ref: "ssvc:HI:2.0.2", note: "source/decision_points/human_impact_2_0_2.json" }
+  - id: priority
+    name: Patch application priority
+    values:
+      - { key: D, name: Defer }
+      - { key: S, name: Scheduled }
+      - { key: O, name: Out-of-Cycle }
+      - { key: I, name: Immediate }
+    cites:
+      - { source: ssvc, ref: "ssvc:DSOI:1.0.0", note: "source/decision_points/defer_scheduled_out_of_cycle_immediate_1_0_0.json" }
+
+decisions:
+  - id: decide-human-impact
+    name: Combine safety and mission impact
+    inputs: [safety-impact, mission-impact]
+    output: human-impact
+    table:
+      file: source/decision_tables/human_impact_1_0_0.json
+      format: ssvc-decision-table
+      columns:
+        safety-impact: "ssvc:SI:2.0.1"
+        mission-impact: "ssvc:MI:2.0.0"
+        human-impact: "ssvc:HI:2.0.2"
+    cites:
+      - { source: ssvc, ref: "ssvc:DT_HI:1.0.0" }
+  - id: decide-priority
+    name: Decide the patch application priority
+    inputs: [exploitation, system-exposure, automatable, human-impact]
+    output: priority
+    table:
+      file: source/decision_tables/deployer_patch_application_priority_1_0_0.json
+      format: ssvc-decision-table
+      columns:
+        exploitation: "ssvc:E:1.1.0"
+        system-exposure: "ssvc:EXP:1.0.1"
+        automatable: "ssvc:A:2.0.0"
+        human-impact: "ssvc:HI:2.0.2"
+        priority: "ssvc:DSOI:1.0.0"
+    cites:
+      - { source: ssvc, ref: "ssvc:DT_DP:1.0.0" }
+
+steps:
+  - id: gather
+    name: Gather the five inputs, with evidence
+    role: deployer
+    kind: gather
+    produces: [exploitation, system-exposure, automatable, safety-impact, mission-impact]
+    description: Record each value with the evidence its input asks for. Leave a value out rather than guess it.
+    cites:
+      - { source: ssvc, ref: "ssvc:DT_DP:1.0.0" }
+      - { source: nvsbl, ref: "docs/2026-11-27-open-registry.md#rules-for-specs", note: "Rule 2: flag, don't guess." }
+  - id: human-impact
+    name: Work out human impact
+    role: deployer
+    kind: decide
+    uses: [safety-impact, mission-impact]
+    produces: [human-impact]
+    cites:
+      - { source: ssvc, ref: "ssvc:DT_HI:1.0.0" }
+  - id: priority
+    name: Look up the priority
+    role: deployer
+    kind: decide
+    uses: [exploitation, system-exposure, automatable, human-impact]
+    produces: [priority]
+    cites:
+      - { source: ssvc, ref: "ssvc:DT_DP:1.0.0" }
+  - id: record
+    name: Record the decision
+    role: deployer
+    kind: record
+    uses: [exploitation, system-exposure, automatable, safety-impact, mission-impact, human-impact, priority]
+    description: Keep every input, its evidence, the table rows used and the source version, so the decision can be replayed.
+    cites:
+      - { source: nvsbl, ref: "MISSION.md#principles", note: "Principle 3: prepare, check, evidence." }
+  - id: sign-off
+    name: Sign off the priority
+    role: approver
+    kind: sign-off
+    uses: [priority]
+    description: >-
+      An accountable person accepts or overrides the priority and says why. The record says the decision
+      was prepared and checked against SSVC; it never says the system is compliant or safe.
+    cites:
+      - { source: nvsbl, ref: "docs/2026-11-27-open-registry.md#rules-for-specs", note: "Rule 3: a human signs." }
+
+rules:
+  - id: no-guessing
+    text: >-
+      If any input a decision needs is unknown, that decision gives no answer. The result is
+      insufficient-evidence, listing what is missing, never a default value.
+    cites:
+      - { source: nvsbl, ref: "docs/2026-11-27-open-registry.md#rules-for-specs", note: "Rule 2: flag, don't guess." }
+  - id: supplied-human-impact
+    text: >-
+      Human impact may be supplied directly instead of safety and mission impact. When it is, the
+      human-impact decision is skipped and the supplied value is used.
+    cites:
+      - { source: ssvc, ref: "ssvc:DT_DP:1.0.0", note: "Takes human impact as an input in its own right." }
+  - id: pinned-values
+    text: >-
+      Only the value keys defined by the pinned decision point versions are accepted. Anything else is
+      invalid-input, not a near match.
+    cites:
+      - { source: ssvc, ref: "ssvc:E:1.1.0" }
+      - { source: ssvc, ref: "ssvc:EXP:1.0.1" }
+      - { source: ssvc, ref: "ssvc:A:2.0.0" }
+      - { source: ssvc, ref: "ssvc:SI:2.0.1" }
+      - { source: ssvc, ref: "ssvc:MI:2.0.0" }
+      - { source: ssvc, ref: "ssvc:HI:2.0.2" }
+
+ambiguities:
+  - id: priority-timeframes
+    clause: "ssvc:DSOI:1.0.0"
+    question: >-
+      The four priorities are defined only by their names. How soon is Out-of-Cycle, and how long may a
+      Scheduled patch wait?
+    our_reading: >-
+      Timeframes are the deployer's policy and are recorded with the decision. This spec doesn't set them.
+  - id: safety-impact-mixed-conditions
+    clause: "ssvc:SI:2.0.1"
+    question: >-
+      Each level holds when any one of its conditions holds. If a vulnerability meets a condition at one
+      level and a different condition at a higher level, which level applies?
+    our_reading: The highest level any condition reaches, recorded with the condition that reached it.
+
+attribution: "Includes material from SSVC, © Carnegie Mellon University, used under the MIT (SEI) licence."

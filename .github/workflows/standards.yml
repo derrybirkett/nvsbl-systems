@@ -1,0 +1,26 @@
+name: standards
+
+on:
+  pull_request:
+    paths: ["standards/**", "scripts/standards/**", "package.json", "pnpm-lock.yaml"]
+  push:
+    branches: [main]
+    paths: ["standards/**", "scripts/standards/**"]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.29.3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Generated cases must match the source tables they come from.
+      - run: pnpm standards:gen && git diff --exit-code standards/
+      # Schemas, cross-references, tables, conformance cases, states and quotation length.
+      - run: pnpm standards:check

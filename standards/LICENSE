@@ -1,0 +1,28 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 monospace.studio
+
+The specs, conformance cases, changelogs and other content in this directory
+are licensed under the Creative Commons Attribution 4.0 International License.
+The full legal code is at:
+
+    https://creativecommons.org/licenses/by/4.0/legalcode
+
+You may share and adapt this material for any purpose, including commercially,
+provided you give appropriate credit, link to the licence and indicate if
+changes were made. Suggested credit:
+
+    "<spec name>" by NVSBL.SYSTEMS, licensed under CC BY 4.0,
+    https://github.com/derrybirkett/nvsbl-systems
+
+Third-party material
+--------------------
+
+Specs here are derived from standards published by other organisations. Their
+material keeps its publisher's terms, which can be narrower than CC BY 4.0.
+Each standard's standard.yml records those terms in its `licence` block,
+including the attribution line to keep. Where they differ, the publisher's
+terms apply to the material taken from that standard.
+
+The standards themselves, and their publishers' names and logos, are not
+licensed by this file.

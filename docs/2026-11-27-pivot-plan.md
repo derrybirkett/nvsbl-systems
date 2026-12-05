@@ -1,7 +1,7 @@
 # Pivot plan: from agency site to open registry
 
 **Date:** 2026-11-27
-**Status:** Plan. Nothing is built yet.
+**Status:** Phases 1 and 2 done; Phase 0 drafted, held for a legal entity; Phase 3 under way (2026-11-30).
 **Reads with:** [MISSION.md](../MISSION.md), [the open registry](2026-11-27-open-registry.md)
 
 The site still sells strategy, design and build services. The mission says something else: we turn
@@ -47,6 +47,10 @@ Fix the gaps the review found before anything is built on them.
    evidence. They do not certify conformance. Certification belongs to accredited bodies.
 
 **Ships:** updated docs, licence files.
+
+**Drafted 2026-11-30, held until there is a legal entity to hold the copyright.** Checking the CVE triage sources found that SSVC's documentation is CC BY-NC 4.0,
+while its decision tables are MIT. Details and attribution lines are in
+[source licences](2026-11-30-source-licences.md).
 
 ---
 
@@ -130,8 +134,10 @@ product, in its own repo. The design is untested until one standard goes all the
    in CI). Each spec element (step, role, input, output, decision, rule) has a required `cites` field.
    Ambiguities go in a top-level `ambiguities` list, each with the clause and the question it raises.
 2. **`standards/ssvc/`.** Use the current SSVC version. Codify the deployer decision tree with every
-   decision point citing its source. Evals come from SSVC's own worked examples, plus edge cases where
-   inputs are missing or contradictory. Set the pass bar at 100% on the worked examples.
+   decision point citing its source. Evals come from the rows of SSVC's MIT-licensed decision tables, plus
+   edge cases where inputs are missing or contradictory. Set the pass bar at 100% on the table rows.
+   The worked examples in SSVC's documentation are CC BY-NC 4.0, so they come in only with written
+   permission from the SEI.
 3. **A reference runner** in `scripts/` that executes `spec.yml` against `evals/` deterministically, with
    no model involved. It proves the spec and evals agree. It is not the product agent.
 4. **CI.** Schema validation, the reference run, and a check that no file in `standards/` contains more
@@ -139,7 +145,16 @@ product, in its own repo. The design is untested until one standard goes all the
 5. **Then CVE triage.** `standards/cve-triage/` composes SSVC with CVSS 4.0 scoring, KEV lookup and EPSS
    as inputs. Each component standard gets its own folder and its own version.
 
+6. **Guinea pigs.** CVE triage is tried first on two real targets: this site and monospace.studio. Their
+   dependencies' vulnerabilities are the first real inputs, and the results stay private (they are
+   security findings, not marketing).
+
 **Ships:** SSVC at *tested*, then CVE triage at *codified* or *tested*.
+
+**Progress 2026-11-30.** Steps 1 to 4 done for SSVC, uncommitted: schemas, `standards/ssvc/deployer.spec.yml`
+reading SSVC's own tables, 103 passing cases (88 from table rows, 15 by hand), the reference engine and
+check in `scripts/standards/`, and a CI workflow not yet run. Step 5 and the guinea-pig run need a source
+for each dependency's advisories, CVSS vector, KEV status and EPSS score.
 
 ---
 
@@ -173,10 +188,12 @@ change needs one of those to make sense, it belongs in the private repo.
 
 ## Open questions
 
-1. **Accent.** Is the deep teal right, or should NVSBL be fully monochrome with state shown by fill
-   alone?
-2. **Licences.** Is MIT plus CC BY 4.0 right, or do you want CC BY-SA so improvements to specs come
-   back?
-3. **Sequencing.** Phase 1 can ship before Phases 2 and 3. Should the restyle go live with the old copy,
-   or wait so the new look and the new offer launch together?
-4. **Domain.** Does the registry live at `nvsbl.systems/registry`, or does it get its own subdomain?
+1. **Legal entity.** There is no company yet. The licence files name monospace.studio as a placeholder
+   and are **not committed or published** until the copyright holder is settled.
+2. **Sequencing.** Phases 1 and 2 are stacked PRs (#4, #5). Ship them together, so the new look and the
+   new offer launch at once?
+
+Settled: the teal accent (approved 2026-11-27). CC BY 4.0 for specs, not BY-SA (2026-11-30). SSVC's
+worked examples wait: build the products first and prove they work, then ask the SEI if we still need
+them (2026-11-30). The registry is no longer a separate site; specs show
+on their product pages (Phase 4), so the domain question is gone.

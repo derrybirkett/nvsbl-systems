@@ -1,0 +1,28 @@
+id: ssvc
+name: Stakeholder-Specific Vulnerability Categorization (SSVC)
+issuer: CERT/CC (Carnegie Mellon University), with CISA
+version: "2026.10.0"
+url: https://certcc.github.io/SSVC/
+state: tested
+scores:
+  formality: 5
+  testability: 5
+  licence: 4
+  frequency_pain: 4
+  liability: 4
+  volatility: 4
+  notes: >-
+    Formality and testability: decisions are published as versioned tables, and every row is a test case.
+    Licence: the data is MIT, the documentation is non-commercial, so specs work from the data only.
+    Frequency and pain: every team that patches faces this for each new CVE, mostly by hand. Liability:
+    a wrong priority delays or rushes a patch, and a person signs every decision. Volatility: decision
+    points are versioned and change in releases a few times a year.
+licence:
+  source: "MIT (SEI) for data/; CC BY-NC 4.0 for documentation"
+  url: https://github.com/CERTCC/SSVC/blob/main/LICENSE
+  checked: "2026-11-30"
+  may_include: [decision points and tables from data/, clause citations, our own paraphrase]
+  may_not_include: [documentation text, worked examples from the documentation]
+  attribution: "Includes material from SSVC, © Carnegie Mellon University, used under the MIT (SEI) licence."
+specs:
+  - deployer.spec.yml
