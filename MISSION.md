@@ -17,6 +17,13 @@ standards the registry doesn't cover yet, with the same spec, tests and evidence
 **Open standards, private agents.** The registry and the specs of open standards are public, in this repo.
 The agents are our product.
 
+**Why pay when the specs are free.** A spec says what the standard requires. Our agents do the work: they
+run the process on your data, track new versions of the standard and leave an evidence trail an auditor
+can follow.
+
+**Where we start.** Vulnerability triage, for security and platform teams. Our first product triages CVEs
+using SSVC, CVSS v4.0, the CISA KEV catalogue and EPSS. The other candidates wait until it is live.
+
 ## Principles
 
 1. **The standard is the spec.** We don't invent the process; an authority already did. Our job is to follow
