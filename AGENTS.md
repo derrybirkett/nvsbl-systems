@@ -29,7 +29,7 @@ A Next.js 16 App Router project deploying to Vercel. It's a static/SSG site with
 
 | Route | File | Notes |
 |---|---|---|
-| `/` | `app/page.tsx` | Home: the problem, how it works, the product list, custom agents |
+| `/` | `app/page.tsx` | Home: the problem, how it works, where this fits, the product list, custom agents |
 | `/products` | `app/products/page.tsx` | Product catalogue and what each state means |
 | `/products/[slug]` | `app/products/[slug]/page.tsx` | One product: standards, what the agent does, where it runs, early-access CTA |
 | `/approach` | `app/approach/page.tsx` | The method: choose, compile, test, run, keep current; `#states` anchor |
