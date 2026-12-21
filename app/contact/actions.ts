@@ -1,6 +1,7 @@
 "use server";
 
 import { Resend } from "resend";
+import { interestLabel } from "@/lib/products";
 
 type SubmitResult =
   | { ok: true }
@@ -24,6 +25,8 @@ export async function submitContactForm(formData: {
   company: string;
   message: string;
   source: string;
+  /** An id from INTERESTS. Anything else is ignored. */
+  interest?: string;
 }): Promise<SubmitResult> {
   if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
     return { ok: false, error: "Missing required fields." };
@@ -43,10 +46,14 @@ export async function submitContactForm(formData: {
 
   const resend = new Resend(apiKey);
 
-  const subject = `[NVSBL.SYSTEMS] New enquiry from ${formData.name}`;
+  const interest = interestLabel(formData.interest);
+  const subject = interest
+    ? `[NVSBL.SYSTEMS] ${interest}: enquiry from ${formData.name}`
+    : `[NVSBL.SYSTEMS] New enquiry from ${formData.name}`;
   const lines = [
     `Name: ${formData.name}`,
     `Email: ${formData.email}`,
+    interest ? `About: ${interest}` : null,
     formData.company ? `Company: ${formData.company}` : null,
     formData.source ? `Source: ${formData.source}` : null,
     "",
@@ -59,6 +66,7 @@ export async function submitContactForm(formData: {
       <h2 style="margin: 0 0 16px;">New enquiry via nvsbl.systems/contact</h2>
       <p><strong>Name:</strong> ${escapeHtml(formData.name)}</p>
       <p><strong>Email:</strong> <a href="mailto:${escapeHtml(formData.email)}">${escapeHtml(formData.email)}</a></p>
+      ${interest ? `<p><strong>About:</strong> ${escapeHtml(interest)}</p>` : ""}
       ${formData.company ? `<p><strong>Company:</strong> ${escapeHtml(formData.company)}</p>` : ""}
       ${formData.source ? `<p><strong>Source:</strong> ${escapeHtml(formData.source)}</p>` : ""}
       <p><strong>Message:</strong></p>
