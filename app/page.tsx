@@ -20,6 +20,13 @@ const steps = [
   },
 ];
 
+// What an agent needs before it can run a process end to end, and where each comes from here.
+const needs = [
+  { ask: "A standard", answer: "The one an authority already published, compiled into a spec." },
+  { ask: "Proof it meets the standard", answer: "Conformance cases from the standard's own examples." },
+  { ask: "Someone accountable", answer: "An evidence trail for every step, and a named person who signs." },
+];
+
 export default function Home() {
   return (
     <>
@@ -59,6 +66,33 @@ export default function Home() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="border-t border-border py-[var(--space-9)]">
+        <div className="container-site grid gap-10 md:grid-cols-2">
+          <div>
+            <p className="meta">Where this fits</p>
+            <h2 className="mt-4 text-[length:var(--type-h2)] leading-[1.15]">
+              The last step to an agent is proof.
+            </h2>
+          </div>
+          <div>
+            <p className="text-ink-soft">
+              Firms move AI from single tasks to whole processes in stages. The last step, letting an agent run
+              a process end to end, needs three things: a standard to measure it against, tests that prove it
+              meets that standard, and a person accountable for the result.
+            </p>
+            <ul className="mt-8 grid gap-4">
+              {needs.map((need) => (
+                <li key={need.ask} className="border-t border-border pt-4">
+                  <p className="meta">{need.ask}</p>
+                  <p className="mt-2">{need.answer}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-8 text-ink-soft">For regulated work the standard is already written. We start there.</p>
+          </div>
         </div>
       </section>
 
