@@ -1,82 +1,19 @@
 import Link from "next/link";
-import { Wordmark } from "@/components/layout/header";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
-import { products } from "@/lib/products";
-
-const columns = [
-  {
-    title: "Products",
-    links: products.map((p) => ({ label: p.name, href: `/products/${p.slug}` })),
-  },
-  {
-    title: "Company",
-    links: [
-      { label: "Approach", href: "/approach" },
-      { label: "Custom agents", href: "/contact?interest=custom" },
-      { label: "Contact", href: "/contact" },
-    ],
-  },
-  {
-    title: "Elsewhere",
-    links: [
-      { label: "GitHub", href: "https://github.com/derrybirkett/nvsbl-systems", external: true },
-      { label: "LinkedIn", href: "https://linkedin.com/in/derrybirkett", external: true },
-      { label: "monospace.studio", href: "https://monospace.studio", external: true },
-    ],
-  },
-];
-
-const linkClass =
-  "text-[13px] text-muted-foreground transition-colors duration-[var(--motion-fast)] hover:text-foreground";
 
 export function Footer() {
   return (
     <footer className="border-t border-border">
-      <div className="container-site py-[var(--space-8)]">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <Wordmark />
-            <p className="mt-4 max-w-[28ch] text-[13px] text-muted-foreground">
-              Official ways of working, compiled into specs and run by agents that show their evidence.
-            </p>
-            <p className="mt-4 text-[13px] text-brand">Good design is NVSBL.</p>
-          </div>
-
-          {columns.map((col) => (
-            <div key={col.title}>
-              <h3 className="meta">{col.title}</h3>
-              <ul className="mt-4 flex flex-col gap-3">
-                {col.links.map((link) => (
-                  <li key={link.href}>
-                    {"external" in link && link.external ? (
-                      <a href={link.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                        {link.label} ↗
-                      </a>
-                    ) : (
-                      <Link href={link.href} className={linkClass}>
-                        {link.label}
-                      </Link>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-16 flex flex-col justify-between gap-4 border-t border-border pt-8 md:flex-row md:items-center">
-          <p className="meta">
-            NVSBL.SYSTEMS
-          </p>
-          <div className="flex items-center gap-6">
-            <Link href="/privacy" className="meta hover:text-foreground">
-              Privacy
-            </Link>
-            <Link href="/terms" className="meta hover:text-foreground">
-              Terms
-            </Link>
-            <ThemeToggle />
-          </div>
+      <div className="container-site flex flex-col justify-between gap-4 py-8 md:flex-row md:items-center">
+        <p className="meta">NVSBL.SYSTEMS</p>
+        <div className="flex items-center gap-6">
+          <Link href="/privacy" className="meta hover:text-foreground">
+            Privacy
+          </Link>
+          <Link href="/terms" className="meta hover:text-foreground">
+            Terms
+          </Link>
+          <ThemeToggle />
         </div>
       </div>
     </footer>

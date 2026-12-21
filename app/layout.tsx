@@ -26,35 +26,25 @@ const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t===
 
 export const metadata: Metadata = {
   title: {
-    default: "NVSBL.SYSTEMS — Official standards, run by agents",
+    default: "NVSBL.SYSTEMS — Good work, done by the book",
     template: "%s | NVSBL.SYSTEMS",
   },
   description:
-    "Agents that carry out official standards exactly as written, cite the clause behind every step and show their evidence. CVE triage, WCAG audits, subject access requests and more.",
-  keywords: [
-    "AI agents",
-    "standards compliance",
-    "CVE triage",
-    "SSVC",
-    "WCAG audit",
-    "GDPR subject access request",
-    "ILPA reporting",
-    "ISO 27001 evidence",
-  ],
+    "Agents for work that has to be done exactly right.",
   authors: [{ name: "NVSBL.SYSTEMS" }],
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: "NVSBL.SYSTEMS",
-    title: "NVSBL.SYSTEMS — Official standards, run by agents",
+    title: "NVSBL.SYSTEMS — Good work, done by the book",
     description:
-      "Agents that carry out official standards exactly as written, cite the clause behind every step and show their evidence. CVE triage, WCAG audits, subject access requests and more.",
+      "Agents for work that has to be done exactly right.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "NVSBL.SYSTEMS — Official standards, run by agents",
+    title: "NVSBL.SYSTEMS — Good work, done by the book",
     description:
-      "Agents that carry out official standards exactly as written, cite the clause behind every step and show their evidence. CVE triage, WCAG audits, subject access requests and more.",
+      "Agents for work that has to be done exactly right.",
   },
   robots: {
     index: true,

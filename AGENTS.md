@@ -25,6 +25,9 @@ NVSBL.SYSTEMS is the standards-to-agents business: read `MISSION.md`, `docs/2026
 
 A Next.js 16 App Router project deploying to Vercel. It's a static/SSG site with no database and no CMS. The only server code is the contact form's server action (`app/contact/actions.ts`, sends via Resend).
 
+
+**The public site is one page for now.** `/` is the only content page; `/products`, `/approach` and `/contact` still exist but redirect to `/` (see `next.config.mjs`). Keep `/` high level: no product names or detail until we choose to show them.
+
 ### Routing
 
 | Route | File | Notes |
