@@ -1,0 +1,59 @@
+# Hand-written cases for the spec's own rules: the full chain, missing inputs, supplied human impact and
+# invalid values. Expected priorities were worked out from the SSVC tables independently of the engine.
+spec: deployer.spec.yml
+pass_bar: 1
+cases:
+  # Full chain: five gathered inputs in, priority out.
+  - id: chain-quiet-internal
+    given: { safety-impact: N, mission-impact: D, exploitation: N, system-exposure: S, automatable: N }
+    expect: { status: ok, values: { human-impact: L, priority: D } }
+  - id: chain-catastrophic-active-open
+    given: { safety-impact: C, mission-impact: D, exploitation: A, system-exposure: O, automatable: Y }
+    expect: { status: ok, values: { human-impact: VH, priority: I } }
+  - id: chain-mission-failure-poc
+    given: { safety-impact: N, mission-impact: MF, exploitation: P, system-exposure: C, automatable: N }
+    expect: { status: ok, values: { human-impact: VH, priority: S } }
+  - id: chain-critical-active-small
+    given: { safety-impact: R, mission-impact: MSC, exploitation: A, system-exposure: S, automatable: N }
+    expect: { status: ok, values: { human-impact: H, priority: O } }
+  - id: chain-marginal-poc-open
+    given: { safety-impact: M, mission-impact: MEF, exploitation: P, system-exposure: O, automatable: Y }
+    expect: { status: ok, values: { human-impact: M, priority: S } }
+  - id: chain-low-impact-still-out-of-cycle
+    given: { safety-impact: N, mission-impact: D, exploitation: A, system-exposure: O, automatable: Y }
+    expect: { status: ok, values: { human-impact: L, priority: O } }
+
+  # Rule no-guessing: a missing input gives no priority and names what is missing.
+  - id: missing-exploitation
+    given: { safety-impact: N, mission-impact: D, system-exposure: O, automatable: Y }
+    expect: { status: insufficient-evidence, missing: [exploitation] }
+  - id: missing-mission-impact-reports-root-input
+    given: { safety-impact: N, exploitation: A, system-exposure: O, automatable: Y }
+    expect: { status: insufficient-evidence, missing: [mission-impact] }
+  - id: missing-everything
+    given: {}
+    expect:
+      status: insufficient-evidence
+      missing: [automatable, exploitation, mission-impact, safety-impact, system-exposure]
+  - id: missing-input-keeps-partial-result
+    given: { safety-impact: R, mission-impact: MSC, exploitation: A }
+    expect: { status: insufficient-evidence, values: { human-impact: H }, missing: [automatable, system-exposure] }
+
+  # Rule supplied-human-impact: a supplied value skips the decision and wins.
+  - id: supplied-human-impact-without-components
+    given: { human-impact: VH, exploitation: A, system-exposure: O, automatable: Y }
+    expect: { status: ok, values: { priority: I } }
+  - id: supplied-human-impact-overrides-components
+    given: { human-impact: L, safety-impact: C, mission-impact: MF, exploitation: N, system-exposure: S, automatable: N }
+    expect: { status: ok, values: { human-impact: L, priority: D } }
+
+  # Rule pinned-values: no near matches.
+  - id: invalid-value-name-not-key
+    given: { exploitation: Active, system-exposure: O, automatable: Y, human-impact: VH }
+    expect: { status: invalid-input }
+  - id: invalid-value-lowercase
+    given: { exploitation: a, system-exposure: O, automatable: Y, human-impact: VH }
+    expect: { status: invalid-input }
+  - id: invalid-unknown-input
+    given: { exploitation: A, system-exposure: O, automatable: Y, human-impact: VH, cvss-score: "9.8" }
+    expect: { status: invalid-input }
